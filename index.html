@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER SOUL CITY | The Sanctuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff0055;
+            --neon-purple: #bc13fe;
+            --bg-black: #050505;
+            --glass-bg: rgba(10, 14, 20, 0.7);
+            --scanline-color: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-cyan) var(--bg-black);
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            height: 100vh;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a0e24 0%, #000000 100%);
+        }
+
+        /* --- Cyberpunk Visual Effects --- */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .overlay-vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 60%, #000 150%);
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            justify-content: center;
+        }
+
+        header {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-cyan);
+            animation: pulse 2s infinite;
+        }
+
+        .status-text {
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- Main Content --- */
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .text-zone {
+            text-align: left;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            position: relative;
+            text-shadow: 3px 3px 0px var(--neon-pink), -2px -2px 0px var(--neon-cyan);
+            animation: glitch-anim 3s infinite alternate-reverse;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #ccc;
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            border-left: 3px solid var(--neon-cyan);
+            padding-left: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #aaa;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        /* --- Player Zone --- */
+        .player-zone {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+            position: relative;
+        }
+        
+        .player-zone::before {
+            content: "AUDIO_VISUAL_LINK";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--bg-black);
+            padding: 0 10px;
+            color: var(--neon-cyan);
+            font-size: 0.7rem;
+            font-family: 'Orbitron', sans-serif;
+            border: 1px solid var(--neon-cyan);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 5px;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: contrast(1.1) saturate(1.1);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* --- Social Links --- */
+        .socials {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .social-link:hover {
+            opacity: 1;
+            color: var(--neon-pink);
+            border-bottom: 1px solid var(--neon-pink);
+        }
+
+        /* --- Footer --- */
+        footer {
+            position: absolute;
+            bottom: 1rem;
+            width: calc(100% - 4rem);
+            text-align: center;
+            font-size: 0.7rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Animations --- */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes glitch-anim {
+            0% { text-shadow: 3px 3px 0px var(--neon-pink), -2px -2px 0px var(--neon-cyan); transform: skew(0deg); }
+            20% { text-shadow: 3px 3px 0px var(--neon-pink), -2px -2px 0px var(--neon-cyan); transform: skew(0deg); }
+            21% { text-shadow: -3px -3px 0px var(--neon-pink), 2px 2px 0px var(--neon-cyan); transform: skew(10deg); }
+            22% { text-shadow: 3px 3px 0px var(--neon-pink), -2px -2px 0px var(--neon-cyan); transform: skew(0deg); }
+            50% { transform: skew(0deg); }
+            51% { transform: skew(-5deg); }
+            52% { transform: skew(0deg); }
+            100% { text-shadow: 3px 3px 0px var(--neon-pink), -2px -2px 0px var(--neon-cyan); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .text-zone {
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                border-left: none;
+                border-bottom: 2px solid var(--neon-cyan);
+                display: inline-block;
+                padding-bottom: 5px;
+                padding-left: 0;
+            }
+
+            p {
+                margin: 0 auto 2rem auto;
+            }
+
+            .socials {
+                justify-content: center;
+            }
+
+            header {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Visual Filters -->
+    <div class="scanlines"></div>
+    <div class="overlay-vignette"></div>
+
+    <!-- Navigation/Status -->
+    <header>
+        <div class="status-dot"></div>
+        <div class="status-text">SYSTEM ONLINE // CYBER_SOUL_CITY</div>
+    </header>
+
+    <div class="container">
+        <div class="hero-content">
+            <!-- Text Section -->
+            <div class="text-zone">
+                <h1>CYBER SOUL<br>RESONANCE</h1>
+                <h2>The Digital Sanctuary</h2>
+                <p>
+                    Welcome to the frequency. We blend cyberpunk aesthetics with the soul of the city. 
+                    <br><br>
+                    孤獨的靈魂在此交會。在霓虹與雨聲中，找回你的頻率。
+                </p>
+                <a href="https://www.youtube.com/@CyberSoulCity?sub_confirmation=1" target="_blank" class="btn">
+                    Join The City
+                </a>
+
+                <div class="socials">
+                    <a href="https://www.youtube.com/@CyberSoulCity" class="social-link" target="_blank">YOUTUBE</a>
+                    <a href="#" class="social-link">INSTAGRAM</a> <!-- 記得換成你的連結 -->
+                    <a href="#" class="social-link">SPOTIFY</a> <!-- 記得換成你的連結 -->
+                </div>
+            </div>
+
+            <!-- Video/Player Section -->
+            <div class="player-zone">
+                <div class="video-container">
+                    <!-- 這裡我放了你的頻道播放清單，若要特定影片可更換 ID -->
+                    <iframe 
+                        src="https://www.youtube.com/embed/videoseries?list=UUb0d0k7J0b0d0k7J0b0d0k7&autoplay=1&mute=1&controls=1&loop=1" 
+                        title="Cyber Soul City Player" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 CYBER SOUL CITY. ALL SYSTEMS OPERATIONAL. DESIGNED FOR THE VOID.
+    </footer>
+
+    <script>
+        // Simple console typing effect for geeky users
+        console.log("%c CYBER SOUL CITY ", "color: #050505; background: #00f3ff; font-size: 20px; font-weight: bold;");
+        console.log("System Status: Connected.");
+        console.log("Resonating at 432Hz...");
+    </script>
+</body>
+</html>
